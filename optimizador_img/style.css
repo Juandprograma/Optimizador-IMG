@@ -1,0 +1,306 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+/* === Variables y Resets === */
+:root {
+    --primary-color: #5d5dff;
+    --secondary-color: #e0e0ff;
+    --text-color: #333;
+    --bg-color: #f0f4f8;
+    --card-bg-color: #ffffff;
+    --shadow-color: rgba(0, 0, 0, 0.05);
+    --hover-bg-color: #5555ff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* === Estilos del Cuerpo y Layout Principal === */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    position: relative;
+    overflow-y: auto;
+}
+
+.background-shapes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.3;
+    filter: blur(100px);
+}
+
+.shape-1 {
+    width: 300px;
+    height: 300px;
+    background: #a9a9ff;
+    top: -50px;
+    left: -50px;
+}
+
+.shape-2 {
+    width: 400px;
+    height: 400px;
+    background: #ffc0cb;
+    bottom: -100px;
+    right: -100px;
+}
+
+.shape-3 {
+    width: 250px;
+    height: 250px;
+    background: #b6f3ff;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.container {
+    background: var(--card-bg-color);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    padding: 2rem;
+    width: 100%;
+    max-width: 600px;
+    text-align: center;
+    z-index: 1;
+    transition: transform 0.3s ease-in-out;
+    max-height: 95vh;
+    overflow-y: auto;
+    margin: auto; 
+}
+
+/* === Estilos de la Cabecera y Logo === */
+.header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.logo img {
+    max-width: 100px;
+    height: auto;
+    margin-bottom: 0.4rem;
+    color:#666;
+}
+
+.header h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.header p {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+/* === Estilos del Área de Subida === */
+.upload-area {
+    border: 3px dashed var(--secondary-color);
+    border-radius: 15px;
+    padding: 3rem 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+}
+
+.upload-area:hover {
+    border-color: var(--primary-color);
+    background-color: var(--secondary-color);
+}
+
+.upload-area.dragover {
+    border-color: var(--primary-color);
+    background-color: var(--secondary-color);
+    transform: scale(1.02);
+}
+
+.upload-icon {
+    margin-bottom: 1rem;
+}
+
+.upload-icon svg {
+    width: 60px;
+    height: 60px;
+    color: var(--primary-color);
+}
+
+.upload-area p {
+    font-size: 1.1rem;
+    color: #888;
+}
+
+.or-text {
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+/* === Estilos de los Botones === */
+.upload-button, .convert-button, .download-button, .reset-button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out, transform 0.2s ease;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.upload-button:hover, .convert-button:hover, .download-button:hover {
+    background-color: var(--hover-bg-color);
+    transform: translateY(-2px);
+}
+
+.upload-button:active, .convert-button:active, .download-button:active {
+    transform: translateY(0);
+}
+
+.reset-button {
+    background-color: #ccc;
+    color: #555;
+    margin-left: 1rem;
+}
+
+.reset-button:hover {
+    background-color: #bbb;
+    transform: translateY(-2px);
+}
+
+.download-button {
+    width: auto;
+    margin-bottom: 0.5rem;
+}
+
+/* === Estilos de las Áreas de Vista Previa y Descarga === */
+.preview-area, .download-area {
+    padding: 2rem 0;
+}
+
+.image-previews-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.image-previews-container h2 {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.image-preview-thumbnail {
+    max-width: 150px;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px var(--shadow-color);
+}
+
+.success-message h2 {
+    color: #4CAF50;
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.success-message p {
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+
+/* === Estilos del Overlay de Carga === */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: opacity 0.3s ease-in-out;
+}
+
+.spinner {
+    border: 8px solid #f3f3f3;
+    border-top: 8px solid var(--primary-color);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+}
+
+.loading-overlay p {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* === Estilos del Pie de Página === */
+footer {
+    position: relative;
+    width: 100%;
+    text-align: center;
+    color: #aaa;
+    font-size: 0.8rem;
+    z-index: 1;
+    margin-top: auto;
+}
+
+/* === Media Queries === */
+@media (max-width: 768px) {
+    body {
+        padding: 1rem;
+    }
+
+    .container {
+        padding: 1.5rem;
+        border-radius: 10px;
+        max-width: 100%;
+    }
+
+    .header h1 {
+        font-size: 2rem;
+    }
+
+    .upload-area {
+        padding: 2rem 1rem;
+    }
+
+    .upload-button, .convert-button, .download-button, .reset-button {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+}
